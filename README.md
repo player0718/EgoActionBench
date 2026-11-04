@@ -35,7 +35,7 @@ both hands. Given a clip, a model must recover *what* the camera wearer does,
 
 EgoActionBench contains **1,407 episodes** with **41,132 human-refined action
 annotations**. We benchmark
-19 vision-language models and introduce **EgoAction**, adapted from Qwen3-VL-4B
+20 baseline models and systems and introduce **EgoAction**, adapted from Qwen3-VL-4B
 and LLaVA-OneVision-2-8B through supervised fine-tuning followed by
 reinforcement learning.
 
@@ -51,7 +51,7 @@ EgoActionBench uses a progressive evaluation protocol for dense predictions:
 
 - Atomic, temporally localized action annotations on Left, Right, and Both hand tracks.
 - A protocol that jointly evaluates what happens, when it happens, and which hand performs it.
-- A benchmark of 19 proprietary and open-source vision-language models.
+- A benchmark of 20 baseline models and systems.
 - EgoAction improves EgoActionScore by 15.9 and 23.2 points on its two backbones and outperforms all open-source baselines.
 
 ## TODO List
@@ -65,7 +65,7 @@ The evaluation toolkit and training code are being prepared for release.
 - [x] Add the demo MP4.
 - [x] Release EgoActionBench videos, annotations, and metadata.
 - [ ] Open-source the evaluation toolkit (EgoActionScore).
-- [ ] Release baseline predictions for the 19 evaluated VLMs.
+- [ ] Release predictions for the 20 evaluated baseline models and systems.
 - [ ] Release EgoAction checkpoints.
 - [ ] Release automatically annotated training data and training scripts (SFT and RL).
 - [ ] Add license and detailed environment instructions.
