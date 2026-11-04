@@ -5,11 +5,10 @@
 **Official repository for the paper**
 
 <a href="https://egoaction-bench.github.io"><img src="https://img.shields.io/badge/Project_Page-online-green" alt="Project Page"></a>
-<a href="https://huggingface.co/datasets/play0718/EgoActionBench"><img src="https://img.shields.io/badge/Hugging_Face-coming_soon-yellow?logo=huggingface" alt="Hugging Face: coming soon"></a>
-<!-- TODO: replace XXXX.XXXXX with the arXiv ID once the paper is announced -->
-<a href="https://arxiv.org/abs/XXXX.XXXXX"><img src="https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b" alt="arXiv"></a>
+<a href="https://huggingface.co/datasets/play0718/EgoActionBench"><img src="https://img.shields.io/badge/Hugging_Face-available-green?logo=huggingface" alt="Hugging Face dataset"></a>
+<a href="https://arxiv.org/abs/2611.03646"><img src="https://img.shields.io/badge/arXiv-2611.03646-b31b1b" alt="arXiv:2611.03646"></a>
 <a href="assets/egoaction-film.mp4"><img src="https://img.shields.io/badge/Demo-MP4-ff0000" alt="Demo"></a>
-<img src="https://img.shields.io/badge/Benchmark-coming_soon-yellow" alt="Benchmark">
+<img src="https://img.shields.io/badge/Benchmark-released-green" alt="Benchmark released">
 <img src="https://img.shields.io/badge/Code-coming_soon-lightgrey" alt="Code">
 <img src="https://img.shields.io/badge/Models-coming_soon-blue" alt="Models">
 
@@ -21,9 +20,10 @@
 
 ## News
 
-- **2026/10**: Paper and arXiv page released.
+- **2026/11**: Benchmark videos, annotations, and metadata are available on [Hugging Face](https://huggingface.co/datasets/play0718/EgoActionBench).
+- **2026/11**: The [paper](https://arxiv.org/abs/2611.03646) is available on arXiv.
 - **2026/10**: Project page and demo video are online.
-- **Coming soon**: Benchmark annotations, evaluation toolkit, model checkpoints, and training code will be released after cleanup.
+- **Coming soon**: Evaluation toolkit, model checkpoints, and training code.
 
 ## Introduction
 
@@ -56,13 +56,14 @@ EgoActionBench uses a progressive evaluation protocol for dense predictions:
 
 ## TODO List
 
-This `main` branch is currently a lightweight landing branch. The benchmark
-data and code have not been released yet.
+Benchmark videos, annotations, and metadata are available on
+[Hugging Face](https://huggingface.co/datasets/play0718/EgoActionBench).
+The evaluation toolkit and training code are being prepared for release.
 
 - [x] Release paper and arXiv.
 - [x] Publish the project page.
 - [x] Add the demo MP4.
-- [ ] Release EgoActionBench annotations and episode index.
+- [x] Release EgoActionBench videos, annotations, and metadata.
 - [ ] Open-source the evaluation toolkit (EgoActionScore).
 - [ ] Release baseline predictions for the 19 evaluated VLMs.
 - [ ] Release EgoAction checkpoints.
@@ -71,21 +72,18 @@ data and code have not been released yet.
 
 ## Quick Start
 
-The evaluation toolkit is still under preparation. After the public release,
-this section will include environment setup, data download, and evaluation
-commands.
+Request access on the [Hugging Face dataset page](https://huggingface.co/datasets/play0718/EgoActionBench).
+After approval, sign in with the same account and download the benchmark:
 
 ```bash
-git clone https://github.com/player0718/EgoActionBench.git
-cd EgoActionBench
-
-# TODO: install environment
-# TODO: download annotations and source videos
-# TODO: run evaluation
+hf auth login
+hf download play0718/EgoActionBench --repo-type dataset --local-dir EgoActionBench
 ```
 
-For now, please see the [project page](https://egoaction-bench.github.io) for
-annotation examples and benchmark results.
+The dataset includes `videos/`, `annotations.jsonl`, and `metadata.jsonl`.
+See the dataset README for field definitions and loading examples, and the
+[project page](https://egoaction-bench.github.io/) for annotation examples and
+benchmark results. The public evaluation toolkit is being prepared for release.
 
 ## Data Sources
 
@@ -99,10 +97,13 @@ videos is governed by their original licenses and terms of use.
 If you find EgoActionBench helpful, please consider citing:
 
 ```bibtex
-@article{shen2026egoactionbench,
-  title   = {EgoActionBench: Benchmarking Dense Action Captioning for Egocentric Human Videos},
-  author  = {Shen, Yujiao and Song, Jiahe and Li, Haitian and Yang, Jingkang and Liu, Ziwei},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
-  year    = {2026}
+@misc{shen2026egoactionbench,
+  title         = {EgoActionBench: Benchmarking Dense Action Captioning for Egocentric Human Videos},
+  author        = {Shen, Yujiao and Song, Jiahe and Li, Haitian and Yang, Jingkang and Liu, Ziwei},
+  year          = {2026},
+  eprint        = {2611.03646},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2611.03646}
 }
 ```
