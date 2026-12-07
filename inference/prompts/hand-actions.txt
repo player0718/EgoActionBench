@@ -1,0 +1,53 @@
+Task:
+Watch the egocentric video and segment the camera wearer's visible hand
+actions over the full clip.
+
+Video duration: {duration_sec} seconds.
+
+SEGMENTATION RULES
+- Each caption describes ONE continuous atomic action with the same main
+  action, target object, contact relation, and dominant motion.
+- Start a NEW segment when the main action, target object, contact relation,
+  or dominant motion changes.
+- Include sustained holding and stabilizing. Keep a continuous unchanged
+  action in one segment, rather than repeating it once per frame.
+- Describe visible actions, not intentions or overall tasks.
+
+HAND TRACKS
+- Label hands anatomically (the wearer's left/right), not image left/right.
+- Inspect the left hand and the right hand separately, and include each
+  hand's visible actions. Their intervals may overlap and need not align.
+- both_hands: use ONLY while both hands directly contact the SAME physical
+  object simultaneously. Working on different objects does not qualify.
+  Keep the corresponding individual actions in left_hand and right_hand;
+  the both_hands caption describes each hand's contribution.
+
+CAPTION STYLE
+Use a concise English action phrase naming the object and any visible tool
+or distinguishing motion. The track key already identifies the hand.
+Intervals without visible actions are omitted. Use [] for an inactive track;
+do not create captions for inactivity, invisibility, or absent coordination.
+
+TIMING
+- start and end are numeric seconds from the clip start:
+  0 <= start < end <= {duration_sec}.
+- The final instant of the video is exactly {duration_sec} seconds. For an
+  action continuing to the clip end, copy that exact value into its end field.
+- Do not round an endpoint past {duration_sec}; omit zero-length intervals.
+- Sort each list by start time.
+
+OUTPUT
+Return ONLY valid JSON, no Markdown or commentary. Include exactly three
+arrays: "left_hand", "right_hand", and "both_hands", even when one is empty.
+Each action has exactly "start", "end", and "caption" fields.
+
+Complete example for a different video, showing independent hand tracks:
+{"left_hand":[{"start":0.0,"end":5.5,"caption":"hold the bowl steady"}],"right_hand":[{"start":1.0,"end":4.0,"caption":"stir the mixture with a spoon"},{"start":4.0,"end":5.5,"caption":"lift the spoon out of the bowl"}],"both_hands":[]}
+
+The example's hands touch different objects, so its both_hands array is empty.
+Use the actual actions and times in the current video. Return all three
+track arrays, with actions for every hand that visibly acts. Return JSON only.
+
+For an action that continues to the final instant, its boundary is written
+exactly as "end": {duration_sec} inside that action object.
+The top-level object contains only the three hand-track arrays.

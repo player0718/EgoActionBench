@@ -1,0 +1,1 @@
+"""Semantic judgments for EgoActionBench."""

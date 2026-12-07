@@ -1,0 +1,121 @@
+{
+  "qwen2.5-vl-72b": {
+    "label": "Qwen2.5-VL-72B-Instruct",
+    "family": "qwen2.5",
+    "weights": "Qwen/Qwen2.5-VL-72B-Instruct",
+    "sampling": "processor_2fps",
+    "sharded": true,
+    "max_new_tokens": 8192,
+    "seed": 0
+  },
+  "qwen3-vl-32b": {
+    "label": "Qwen3-VL-32B-Instruct",
+    "family": "qwen3",
+    "weights": "Qwen/Qwen3-VL-32B-Instruct",
+    "sampling": "processor_2fps",
+    "sharded": true,
+    "max_new_tokens": 8192,
+    "seed": 0
+  },
+  "qwen3-vl-8b": {
+    "label": "Qwen3-VL-8B-Instruct",
+    "family": "qwen3",
+    "weights": "Qwen/Qwen3-VL-8B-Instruct",
+    "sampling": "processor_2fps",
+    "system": "Return exactly one JSON object with all three keys: \"left_hand\", \"right_hand\", \"both_hands\". Each value is an array of actions, or [] when inactive. Every action has numeric \"start\", numeric \"end\", and string \"caption\". Output JSON directly; the response is parsed as JSON, including its first and last characters. Use no Markdown fences or tags. All intervals must have positive duration: start must be strictly less than end. Omit zero-length intervals. An inactive track must still be included as an empty array.",
+    "max_new_tokens": 8192,
+    "seed": 0
+  },
+  "internvl3.5-8b": {
+    "label": "InternVL3.5-8B",
+    "family": "internvl",
+    "weights": "OpenGVLab/InternVL3_5-8B",
+    "sampling": "32_midpoints",
+    "max_new_tokens": 8192,
+    "seed": 0
+  },
+  "minicpm-v-4.5": {
+    "label": "MiniCPM-V-4.5-8B",
+    "family": "minicpm",
+    "weights": "openbmb/MiniCPM-V-4_5",
+    "sampling": "packed_midpoints",
+    "system": "Return a raw JSON object with exactly the left_hand, right_hand, and both_hands arrays. Begin immediately with { and end with }; no Markdown code blocks. Each action must have numeric start, numeric end, and a caption string. Every interval must have positive duration: start is strictly less than end. An action starting at or beyond the specified clip end lies outside the requested interval and must be omitted. Never output start equal to end. Keep inactive tracks as empty arrays.",
+    "max_new_tokens": 8192,
+    "seed": 0
+  },
+  "videollama3-7b": {
+    "label": "VideoLLaMA3-7B",
+    "family": "videollama",
+    "weights": "DAMO-NLP-SG/VideoLLaMA3-7B",
+    "sampling": "processor_1fps",
+    "max_new_tokens": 8192,
+    "seed": 0
+  },
+  "qwen3-vl-4b": {
+    "label": "Qwen3-VL-4B-Instruct",
+    "family": "qwen3",
+    "weights": "Qwen/Qwen3-VL-4B-Instruct",
+    "sampling": "pts_2fps",
+    "max_new_tokens": 8192,
+    "seed": 0
+  },
+  "molmo2-8b": {
+    "label": "Molmo2-8B",
+    "family": "molmo",
+    "weights": "allenai/Molmo2-8B",
+    "sampling": "processor_native",
+    "max_new_tokens": 8192,
+    "seed": 0
+  },
+  "llava-ov2-8b": {
+    "label": "LLaVA-OV2-8B",
+    "family": "llava",
+    "weights": "lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct",
+    "sampling": "pts_2fps",
+    "max_new_tokens": 8192,
+    "seed": 0
+  },
+  "egoaction-qwen": {
+    "label": "EgoAction (Qwen3-VL-4B)",
+    "family": "qwen3",
+    "weights": "Qwen/Qwen3-VL-4B-Instruct",
+    "sampling": "processor_2fps",
+    "checkpoint_step": 170,
+    "max_new_tokens": 8192,
+    "seed": 0
+  },
+  "egoaction-llava": {
+    "label": "EgoAction (LLaVA-OV2-8B)",
+    "family": "llava",
+    "weights": "lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct",
+    "sampling": "pts_2fps",
+    "checkpoint_step": 200,
+    "max_new_tokens": 8192,
+    "seed": 0
+  },
+  "gpt-5.6-sol": {
+    "label": "GPT-5.6 Sol",
+    "family": "api",
+    "provider": "openai",
+    "sampling": "timestamped_images",
+    "implementation": "reconstructed"
+  },
+  "gpt-6-astra": {
+    "label": "GPT-6 Astra",
+    "family": "api",
+    "provider": "openai",
+    "sampling": "timestamped_images",
+    "implementation": "reconstructed",
+    "generation": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 16384
+    }
+  },
+  "gemini-3.1-pro-preview": {
+    "label": "Gemini 3.1 Pro Preview",
+    "family": "api",
+    "provider": "gemini",
+    "sampling": "timestamped_images",
+    "implementation": "reconstructed"
+  }
+}

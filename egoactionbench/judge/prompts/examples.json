@@ -1,0 +1,524 @@
+[
+  {
+    "input": {
+      "prediction_caption": "Grasp the mug and move it to the sink.",
+      "facet": {
+        "verb": {
+          "status": "required",
+          "value": "hold"
+        },
+        "objects": {
+          "status": "required",
+          "items": [
+            {
+              "item_id": "o1",
+              "role": "patient",
+              "value": "cup"
+            }
+          ]
+        },
+        "tools": {
+          "status": "not_applicable",
+          "items": []
+        },
+        "motion": {
+          "status": "required",
+          "value": "static"
+        }
+      },
+      "context_caption": "Hold the red mug still."
+    },
+    "judgment": {
+      "reason": "Grasping a mug and moving it toward the sink; the mug is the handled object and the motion is translation.",
+      "target_action_evidence": [
+        "Grasp the mug and move it to the sink."
+      ],
+      "field_judgments": {
+        "verb": {
+          "reason": "Grasping expresses a grip and supports hold, independently of motion.",
+          "verdict": "match",
+          "support_type": "entailed",
+          "pred_claim": "Grasp the mug",
+          "pred_evidence": [
+            "Grasp the mug"
+          ]
+        },
+        "objects": {
+          "item_judgments": [
+            {
+              "reason": "The handled object is a mug, a type of cup; its patient role matches.",
+              "verdict": "match",
+              "support_type": "explicit",
+              "pred_claim": "Grasp the mug",
+              "pred_evidence": [
+                "Grasp the mug"
+              ],
+              "reference_item_id": "o1"
+            }
+          ]
+        },
+        "tools": {
+          "verdict": "not_applicable"
+        },
+        "motion": {
+          "reason": "The expressed movement conflicts with static.",
+          "verdict": "contradiction",
+          "support_type": "explicit",
+          "pred_claim": "move it to the sink",
+          "pred_evidence": [
+            "move it to the sink"
+          ]
+        }
+      },
+      "binding_checks": {
+        "argument_roles": "consistent",
+        "motion_scope": "consistent"
+      },
+      "extra_claims": []
+    }
+  },
+  {
+    "input": {
+      "prediction_caption": "Lift the tool.",
+      "facet": {
+        "verb": {
+          "status": "required",
+          "value": "lift"
+        },
+        "objects": {
+          "status": "required",
+          "items": [
+            {
+              "item_id": "o1",
+              "role": "patient",
+              "value": "hammer"
+            }
+          ]
+        },
+        "tools": {
+          "status": "not_applicable",
+          "items": []
+        },
+        "motion": {
+          "status": "required",
+          "value": "lift"
+        }
+      },
+      "context_caption": "Lift the hammer."
+    },
+    "judgment": {
+      "reason": "Lifting a tool; the object is specified only as a tool and the motion is upward lifting.",
+      "target_action_evidence": [
+        "Lift the tool."
+      ],
+      "field_judgments": {
+        "verb": {
+          "reason": "The stated operation is lift, matching the required operation.",
+          "verdict": "match",
+          "support_type": "explicit",
+          "pred_claim": "Lift the tool",
+          "pred_evidence": [
+            "Lift the tool"
+          ]
+        },
+        "objects": {
+          "item_judgments": [
+            {
+              "reason": "The prediction names only a tool. Tool is broader than hammer, so it does not establish the required category.",
+              "verdict": "missing",
+              "support_type": "absent",
+              "pred_claim": "",
+              "pred_evidence": [],
+              "reference_item_id": "o1"
+            }
+          ]
+        },
+        "tools": {
+          "verdict": "not_applicable"
+        },
+        "motion": {
+          "reason": "Lifting directly expresses the required lift motion.",
+          "verdict": "match",
+          "support_type": "explicit",
+          "pred_claim": "Lift the tool",
+          "pred_evidence": [
+            "Lift the tool"
+          ]
+        }
+      },
+      "binding_checks": {
+        "argument_roles": "consistent",
+        "motion_scope": "consistent"
+      },
+      "extra_claims": []
+    }
+  },
+  {
+    "input": {
+      "prediction_caption": "Carry the brush to the shelf.",
+      "facet": {
+        "verb": {
+          "status": "required",
+          "value": "paint"
+        },
+        "objects": {
+          "status": "required",
+          "items": [
+            {
+              "item_id": "o1",
+              "role": "patient",
+              "value": "board"
+            }
+          ]
+        },
+        "tools": {
+          "status": "required",
+          "items": [
+            {
+              "item_id": "t1",
+              "role": "instrument",
+              "value": "brush"
+            }
+          ]
+        },
+        "motion": {
+          "status": "required",
+          "value": "oscillate"
+        }
+      },
+      "context_caption": "Paint the board with a brush using back-and-forth strokes."
+    },
+    "judgment": {
+      "reason": "Carrying a brush to a shelf; the brush is the transported object and the motion is translation.",
+      "target_action_evidence": [
+        "Carry the brush to the shelf."
+      ],
+      "field_judgments": {
+        "verb": {
+          "reason": "Carrying does not express painting.",
+          "verdict": "missing",
+          "support_type": "absent",
+          "pred_claim": "",
+          "pred_evidence": []
+        },
+        "objects": {
+          "item_judgments": [
+            {
+              "reason": "The prediction does not mention a board.",
+              "verdict": "missing",
+              "support_type": "absent",
+              "pred_claim": "",
+              "pred_evidence": [],
+              "reference_item_id": "o1"
+            }
+          ]
+        },
+        "tools": {
+          "item_judgments": [
+            {
+              "reason": "The brush is carried, rather than used to act on another entity; the instrument role does not match.",
+              "verdict": "contradiction",
+              "support_type": "explicit",
+              "pred_claim": "Carry the brush",
+              "pred_evidence": [
+                "Carry the brush"
+              ],
+              "reference_item_id": "t1"
+            }
+          ]
+        },
+        "motion": {
+          "reason": "The stated transport does not express an oscillating motion.",
+          "verdict": "contradiction",
+          "support_type": "explicit",
+          "pred_claim": "Carry the brush to the shelf",
+          "pred_evidence": [
+            "Carry the brush to the shelf"
+          ]
+        }
+      },
+      "binding_checks": {
+        "argument_roles": "contradicted",
+        "motion_scope": "consistent"
+      },
+      "extra_claims": []
+    }
+  },
+  {
+    "input": {
+      "prediction_caption": "Slide the brush across the board to spread paint.",
+      "facet": {
+        "verb": {
+          "status": "required",
+          "value": "paint"
+        },
+        "objects": {
+          "status": "required",
+          "items": [
+            {
+              "item_id": "o1",
+              "role": "patient",
+              "value": "board"
+            }
+          ]
+        },
+        "tools": {
+          "status": "required",
+          "items": [
+            {
+              "item_id": "t1",
+              "role": "instrument",
+              "value": "brush"
+            }
+          ]
+        },
+        "motion": {
+          "status": "required",
+          "value": "oscillate"
+        }
+      },
+      "context_caption": "Paint the board with a brush using back-and-forth strokes."
+    },
+    "judgment": {
+      "reason": "Spreading paint along a board using a brush; the board is acted on, the brush is the instrument, and the motion is a directional slide.",
+      "target_action_evidence": [
+        "Slide the brush across the board to spread paint."
+      ],
+      "field_judgments": {
+        "verb": {
+          "reason": "Spreading paint expresses the required painting operation.",
+          "verdict": "match",
+          "support_type": "entailed",
+          "pred_claim": "Slide the brush across the board to spread paint",
+          "pred_evidence": [
+            "Slide the brush across the board to spread paint"
+          ]
+        },
+        "objects": {
+          "item_judgments": [
+            {
+              "reason": "The board receives paint, matching its category and patient role.",
+              "verdict": "match",
+              "support_type": "explicit",
+              "pred_claim": "across the board to spread paint",
+              "pred_evidence": [
+                "across the board to spread paint"
+              ],
+              "reference_item_id": "o1"
+            }
+          ]
+        },
+        "tools": {
+          "item_judgments": [
+            {
+              "reason": "The brush is used to spread paint on the board, matching the required instrument.",
+              "verdict": "match",
+              "support_type": "explicit",
+              "pred_claim": "Slide the brush across the board to spread paint",
+              "pred_evidence": [
+                "Slide the brush across the board to spread paint"
+              ],
+              "reference_item_id": "t1"
+            }
+          ]
+        },
+        "motion": {
+          "reason": "The described slide does not express back-and-forth or repeated circular movement.",
+          "verdict": "contradiction",
+          "support_type": "explicit",
+          "pred_claim": "Slide the brush across the board",
+          "pred_evidence": [
+            "Slide the brush across the board"
+          ]
+        }
+      },
+      "binding_checks": {
+        "argument_roles": "consistent",
+        "motion_scope": "consistent"
+      },
+      "extra_claims": []
+    }
+  },
+  {
+    "input": {
+      "prediction_caption": "Prepare to lift the cup using tongs.",
+      "facet": {
+        "verb": {
+          "status": "required",
+          "value": "lift"
+        },
+        "objects": {
+          "status": "required",
+          "items": [
+            {
+              "item_id": "o1",
+              "role": "patient",
+              "value": "cup"
+            }
+          ]
+        },
+        "tools": {
+          "status": "required",
+          "items": [
+            {
+              "item_id": "t1",
+              "role": "instrument",
+              "value": "tongs"
+            }
+          ]
+        },
+        "motion": {
+          "status": "required",
+          "value": "lift"
+        }
+      },
+      "context_caption": "Lift the cup using tongs."
+    },
+    "judgment": {
+      "reason": "The prediction expresses preparation to lift a cup with tongs, not an actual lift or instrument use.",
+      "target_action_evidence": [
+        "Prepare to lift the cup using tongs."
+      ],
+      "field_judgments": {
+        "verb": {
+          "reason": "Preparing to lift does not assert that lifting occurs.",
+          "support_type": "absent",
+          "verdict": "missing",
+          "pred_claim": "",
+          "pred_evidence": []
+        },
+        "objects": {
+          "item_judgments": [
+            {
+              "reason": "The cup is explicitly the object of the intended action; its category and patient role are stated.",
+              "support_type": "explicit",
+              "verdict": "match",
+              "pred_claim": "Prepare to lift the cup using tongs.",
+              "pred_evidence": [
+                "Prepare to lift the cup using tongs."
+              ],
+              "reference_item_id": "o1"
+            }
+          ]
+        },
+        "tools": {
+          "item_judgments": [
+            {
+              "reason": "Tongs are only intended for use; actual instrument use is not expressed.",
+              "support_type": "absent",
+              "verdict": "missing",
+              "pred_claim": "",
+              "pred_evidence": [],
+              "reference_item_id": "t1"
+            }
+          ]
+        },
+        "motion": {
+          "reason": "Preparation does not assert actual lifting motion.",
+          "support_type": "absent",
+          "verdict": "missing",
+          "pred_claim": "",
+          "pred_evidence": []
+        }
+      },
+      "binding_checks": {
+        "argument_roles": "consistent",
+        "motion_scope": "not_applicable"
+      },
+      "extra_claims": []
+    }
+  },
+  {
+    "input": {
+      "prediction_caption": "Lift the cup using tongs, then rotate the plate.",
+      "facet": {
+        "verb": {
+          "status": "required",
+          "value": "rotate"
+        },
+        "objects": {
+          "status": "required",
+          "items": [
+            {
+              "item_id": "o1",
+              "role": "patient",
+              "value": "cup"
+            }
+          ]
+        },
+        "tools": {
+          "status": "required",
+          "items": [
+            {
+              "item_id": "t1",
+              "role": "instrument",
+              "value": "tongs"
+            }
+          ]
+        },
+        "motion": {
+          "status": "required",
+          "value": "rotate"
+        }
+      },
+      "context_caption": "Rotate the cup using tongs."
+    },
+    "judgment": {
+      "reason": "Select the plate-rotation action; the plate is acted on and this action states no instrument.",
+      "target_action_evidence": [
+        "rotate the plate"
+      ],
+      "field_judgments": {
+        "verb": {
+          "reason": "The selected action explicitly rotates, matching the required operation.",
+          "support_type": "explicit",
+          "verdict": "match",
+          "pred_claim": "rotate the plate",
+          "pred_evidence": [
+            "rotate the plate"
+          ]
+        },
+        "objects": {
+          "item_judgments": [
+            {
+              "reason": "The selected action acts on a plate, not the required cup.",
+              "support_type": "explicit",
+              "verdict": "contradiction",
+              "pred_claim": "rotate the plate",
+              "pred_evidence": [
+                "rotate the plate"
+              ],
+              "reference_item_id": "o1"
+            }
+          ]
+        },
+        "tools": {
+          "item_judgments": [
+            {
+              "reason": "The tongs belong to the other, lifting action; no instrument is stated for rotating the plate.",
+              "support_type": "absent",
+              "verdict": "missing",
+              "pred_claim": "",
+              "pred_evidence": [],
+              "reference_item_id": "t1"
+            }
+          ]
+        },
+        "motion": {
+          "reason": "The selected action directly expresses rotation.",
+          "support_type": "explicit",
+          "verdict": "match",
+          "pred_claim": "rotate the plate",
+          "pred_evidence": [
+            "rotate the plate"
+          ]
+        }
+      },
+      "binding_checks": {
+        "argument_roles": "consistent",
+        "motion_scope": "consistent"
+      },
+      "extra_claims": []
+    }
+  }
+]
