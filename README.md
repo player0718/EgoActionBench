@@ -2,7 +2,7 @@
 
 # EgoActionBench: Benchmarking Dense Action Captioning for Egocentric Human Videos
 
-**Official repository for the paper**
+**ICLR 2027**
 
 <a href="https://egoaction-bench.github.io"><img src="https://img.shields.io/badge/Project_Page-online-green" alt="Project Page"></a>
 <a href="https://huggingface.co/datasets/play0718/EgoActionBench"><img src="https://img.shields.io/badge/Hugging_Face-available-green?logo=huggingface" alt="Hugging Face dataset"></a>
@@ -19,6 +19,8 @@
 </p>
 
 ## 🚀 News
+
+🎉 2026-12: [EgoActionBench](https://arxiv.org/abs/2611.03646) has been accepted to **ICLR 2027**!
 
 🛠️ 2026-12: The [EgoActionScore evaluation toolkit](evaluate.py) is available.
 
